@@ -386,7 +386,7 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ink-soft);
     margin: 0 0 28px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--rule);
@@ -419,7 +419,7 @@
     gap: 28px;
     font-size: 14px;
   }
-  .colophon h4 {
+  .colophon h3 {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     letter-spacing: 0.22em;
@@ -428,6 +428,19 @@
     margin: 0 0 8px;
     font-weight: 500;
   }
+  /* Roomier tap targets for the contact links (no <br/> gaps to crowd them) */
+  .colophon p a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 0;
+    line-height: 1.4;
+    border-bottom: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .colophon p br { display: none; }
   footer.foot {
     padding: 28px 0 40px;
     font-size: 12px;
@@ -499,7 +512,7 @@
     </div>
     <h1 class="masthead-title">Milo Madolora</h1>
     <p class="masthead-sub">Class of 2026 at LMA, headed to Northeastern. I document my people through video, photography, and design &mdash; and build the systems that let those stories live online.</p>
- m
+
     <nav class="toc" aria-label="Sections">
       <ul>
         <li><a href="#about">00 &middot; About</a></li>
@@ -512,6 +525,8 @@
       </ul>
     </nav>
   </header>
+
+  <main>
 
   <!-- ===================== ABOUT ===================== -->
   <section id="about">
@@ -562,7 +577,7 @@
 
     <div class="tiles" style="margin-bottom: 24px;">
       <figure class="span-12">
-        <a class="vid" href="https://youtu.be/iP06NzZrDZA" target="_blank" rel="noopener">
+        <a class="vid" href="https://youtu.be/iP06NzZrDZA" target="_blank" rel="noopener" aria-label="Watch Class of 2026 Senior Video on YouTube">
           <div class="tile tile-wide">
             <img src="https://img.youtube.com/vi/iP06NzZrDZA/maxresdefault.jpg"
                  onerror="this.onerror=null;this.src='https://img.youtube.com/vi/iP06NzZrDZA/hqdefault.jpg';"
@@ -574,7 +589,7 @@
       </figure>
 
       <figure class="span-6">
-        <a class="vid" href="https://youtu.be/vWTp99aXQNU" target="_blank" rel="noopener">
+        <a class="vid" href="https://youtu.be/vWTp99aXQNU" target="_blank" rel="noopener" aria-label="Watch Senior Denim Dinner on YouTube">
           <div class="tile tile-wide">
             <img src="https://img.youtube.com/vi/vWTp99aXQNU/maxresdefault.jpg"
                  onerror="this.onerror=null;this.src='https://img.youtube.com/vi/vWTp99aXQNU/hqdefault.jpg';"
@@ -582,11 +597,11 @@
             <span class="play" aria-hidden="true"></span>
           </div>
         </a>
-        <figcaption><strong>Senior Denim Dinner</strong> &middot; Montage of one of the last senior events. &middot; <a href="https://youtu.be/vWTp99aXQNU" target="_blank" rel="noopener">Watch &nearr;</a></figcaption>
+        <figcaption><strong>Senior Denim Dinner</strong> &middot; Montage of one of the last senior events. &middot; <a href="https://youtu.be/vWTp99aXQNU" target="_blank" rel="noopener" aria-label="Watch Senior Denim Dinner on YouTube">Watch &nearr;</a></figcaption>
       </figure>
 
       <figure class="span-6">
-        <a class="vid" href="https://youtu.be/XZDrVbRJ7_A" target="_blank" rel="noopener">
+        <a class="vid" href="https://youtu.be/XZDrVbRJ7_A" target="_blank" rel="noopener" aria-label="Watch Where Will I Be in 10 Years? on YouTube">
           <div class="tile tile-wide">
             <img src="https://img.youtube.com/vi/XZDrVbRJ7_A/maxresdefault.jpg"
                  onerror="this.onerror=null;this.src='https://img.youtube.com/vi/XZDrVbRJ7_A/hqdefault.jpg';"
@@ -594,29 +609,29 @@
             <span class="play" aria-hidden="true"></span>
           </div>
         </a>
-        <figcaption><strong>Where Will I Be in 10 Years?</strong> &middot; Where is the class of 2026 going after high school? &middot; <a href="https://youtu.be/XZDrVbRJ7_A" target="_blank" rel="noopener">Watch &nearr;</a></figcaption>
+        <figcaption><strong>Where Will I Be in 10 Years?</strong> &middot; Where is the class of 2026 going after high school? &middot; <a href="https://youtu.be/XZDrVbRJ7_A" target="_blank" rel="noopener" aria-label="Watch Where Will I Be in 10 Years? on YouTube">Watch &nearr;</a></figcaption>
       </figure>
 
       <figure class="span-6">
-        <a class="vid" href="https://youtu.be/8n-IYu4Jq9Q" target="_blank" rel="noopener">
+        <a class="vid" href="https://youtu.be/8n-IYu4Jq9Q" target="_blank" rel="noopener" aria-label="Watch The Challenger on YouTube">
           <div class="tile tile-wide">
             <img src="https://img.youtube.com/vi/8n-IYu4Jq9Q/hqdefault.jpg"
                  alt="" loading="lazy" />
             <span class="play" aria-hidden="true"></span>
           </div>
         </a>
-        <figcaption><strong>The Challenger</strong> &middot; An innovative take on the samurai genre. &middot; <a href="https://youtu.be/8n-IYu4Jq9Q" target="_blank" rel="noopener">Watch &nearr;</a></figcaption>
+        <figcaption><strong>The Challenger</strong> &middot; An innovative take on the samurai genre. &middot; <a href="https://youtu.be/8n-IYu4Jq9Q" target="_blank" rel="noopener" aria-label="Watch The Challenger on YouTube">Watch &nearr;</a></figcaption>
       </figure>
 
       <figure class="span-6">
-        <a class="vid" href="https://youtu.be/DdzFOMR6LMY" target="_blank" rel="noopener">
+        <a class="vid" href="https://youtu.be/DdzFOMR6LMY" target="_blank" rel="noopener" aria-label="Watch Josue Guzman on YouTube">
           <div class="tile tile-wide">
             <img src="https://img.youtube.com/vi/DdzFOMR6LMY/hqdefault.jpg"
                  alt="" loading="lazy" />
             <span class="play" aria-hidden="true"></span>
           </div>
         </a>
-        <figcaption><strong>Josue Guzman</strong> &middot; Documenting a snapshot of Josue Guzman's life. &middot; <a href="https://youtu.be/DdzFOMR6LMY" target="_blank" rel="noopener">Watch &nearr;</a></figcaption>
+        <figcaption><strong>Josue Guzman</strong> &middot; Documenting a snapshot of Josue Guzman's life. &middot; <a href="https://youtu.be/DdzFOMR6LMY" target="_blank" rel="noopener" aria-label="Watch Josue Guzman on YouTube">Watch &nearr;</a></figcaption>
       </figure>
     </div>
   </section>
@@ -901,14 +916,14 @@
 
     <div class="colophon">
       <div>
-        <h4>Email</h4>
+        <h3>Email</h3>
         <p>
           <a href="mailto:madolora.m@northeastern.edu">madolora.m@northeastern.edu</a><br/>
           <a href="mailto:mkmadolora@gmail.com">mkmadolora@gmail.com</a>
         </p>
       </div>
       <div>
-        <h4>Elsewhere</h4>
+        <h3>Elsewhere</h3>
         <p>
           <a href="https://www.instagram.com/milomadatu/" target="_blank" rel="noopener">Instagram &mdash; @milomadatu</a><br/>
           <a href="https://www.linkedin.com/in/milo-madolora" target="_blank" rel="noopener">LinkedIn &mdash; milo-madolora</a><br/>
@@ -917,7 +932,7 @@
         </p>
       </div>
       <div>
-        <h4>Currently</h4>
+        <h3>Currently</h3>
         <p>Gearing up for college and looking for job opportunities and situations to learn from.</p>
       </div>
     </div>
@@ -941,6 +956,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="foot">
     <span>&copy; 2026 Milo Madolora</span>
