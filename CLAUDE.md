@@ -1,4 +1,4 @@
-# Milo Madolora — Portfolio (Issue I)
+# Milo Madolora — Portfolio (Issue II, Dec 2026)
 
 Single-file editorial portfolio at `index.html`, deployed to GitHub Pages at https://milomadatu.github.io/.
 
@@ -31,11 +31,11 @@ Typography:
 
 Layout:
 - Single `.wrap` container, max-width 1200px, side padding 32px (20px on mobile)
-- Sections are numbered `00`–`06` (About → Contact), then a Colophon back-matter block
+- Sections are numbered `00`–`07` (About → Contact), then a Colophon back-matter block
 - Each `.section-head` is a grid: section-num (Playfair italic, accent) + kicker (uppercase Inter) + section-title (Playfair 700)
 - Two-column body via `.two-col` (1fr 2fr): a lede on the left, two-column prose (`.columns`) on the right
 
-Tile grid (used in Video and Photography sections):
+Tile grid (used in the Video section and Mills graphics row):
 - 12-column grid (`.tiles { display: grid; grid-template-columns: repeat(12, 1fr); }`)
 - Span helpers: `.span-4 / .span-6 / .span-8 / .span-12`
 - Aspect helpers: `.tile-wide` (16:9), `.tile-tall` (3:4), `.tile-natural` (image's own ratio)
@@ -60,9 +60,10 @@ These come from explicit corrections Milo has given. Honor them.
 
 ## Key facts (anchors)
 
-- **Milo Madolora** — senior at LMA, Class of 2026
-- **Headed to Northeastern University**, fall 2026, studying **Business Administration**
-- **From**: Irvine, CA → **To**: Boston, MA
+- **Milo Madolora** — LMA Class of 2026 graduate
+- **Northeastern University**, Business Administration, first year (fall 2026) on the **Oakland campus**
+- **Location line**: Irvine, CA → Oakland, CA → Boston, MA (Oakland now, Boston later — Milo's wording)
+- **Mills Institute** (Northeastern, Oakland): Milo photographs events (Lumix DMC-FZ300 + Canon EOS Rebel XSi) and designs announcement/recap posts. Job title not given — don't invent one.
 - **Vietnamese-Filipino American family** — identity is the throughline of his creative work
 - **Photo kit**: Canon G16, Nikon D3100, Leica mini II (both film and digital)
 - **Video software**: Adobe Premiere
@@ -88,13 +89,19 @@ Video (5 YouTube videos):
 - The Challenger (`8n-IYu4Jq9Q`) — uses `hqdefault.jpg`, no maxres available
 - Josue Guzman (`DdzFOMR6LMY`) — uses `hqdefault.jpg`, no maxres available
 
-Photography (6 images):
-- IMG_0412.jpg — Crescent Bay, 2026 (hero)
-- IMG_0059.jpg — Golden hour, after a tradeshow DJ set
-- IMG_0136.jpg — Karaoke night (the only portrait-orientation photo)
-- DSC_0278.jpg — Backyard, blue hour
-- IMG_0100.jpg — NFC Championship Watch Party, 2026 (at SoFi-ish stadium)
-- IMG_0284.jpg — Senior Day, LMA Track & Field, Class of 2026
+Photography (13 photos, horizontal scroll strip `#photo-strip` — At the stadium first, Crescent Bay second (Milo's call); Milo picked these 2026-12-23):
+- Originals: IMG_0412 Crescent Bay (2026) · IMG_0059 Golden hour, after a tradeshow DJ set · IMG_0136 Karaoke night · DSC_0278 Backyard, blue hour · IMG_0100 NFC Championship Watch Party · IMG_0284 Senior Day, LMA Track & Field
+- Fall 2026 (originals in ~/Personal/Photos/<event>/Edited): Big Game Berkeley (IMG_1710, 1751) · SF (IMG_1839 the bay, 1764 walk and talk) · TSA folder (1632 — meaning of "TSA" unknown, caption without it) · GTA 6 (1500) · Halloweekend (1408)
+- Milo did NOT take the Golden Gate shots in the SF folder — never use them. Avoid shots he appears in (someone else shot them) and party shots with drinks. Cut by Milo: Bear Territory, Malatang, Bingsoo, Down the hall.
+
+Mills Institute (section 01, added Issue II) — photos in `photos/mills/`, posts in `graphics/` (web-sized copies; originals in ~/Work/Mills):
+- Truong Tran's *How to Exi(s)t: A Poet's Memoir* launch, City Lights Bookstore SF, 10/18/26 (hero)
+- Chan-Norris Scholars Lecture Series — Dr. Nick Pilfold (San Diego Zoo Wildlife Health Alliance), 10/20/26
+- Hellman Retreat 10/22/26 · Russell Scholars Meet & Greet 11/4/26 · POWR Talk 11/12/26 · Hellman Mentor Meet & Greet 11/13/26
+- "In the News" posts use Northeastern Global News photos — credit NGN, Milo did the layout only
+- *The Last Day* = Professor Kim Magowan's short-story collection
+
+Northeastern Fall 2026 coursework (`projects/neu/`): The LeBron Effect (ENGW 1111 slides), Apess analysis (ENGW 1111 slides), Beyond Meat SWOT (MKTG 2201).
 
 ## Specific content gotchas
 
@@ -108,14 +115,15 @@ Photography (6 images):
 
 | # | Section | Notes |
 |---|---|---|
-| Masthead | "The Portfolio · 2026 · Issue I" + identity statement | identity line is the masthead-sub italic. |
+| Masthead | "The Portfolio · 2026 · Issue II" + identity statement | identity line is the masthead-sub italic. |
 | 00 | About | third-person lede leading with cultural identity, then three first-person column paragraphs, then LeBron pullquote |
-| 01 | Video | 5 clickable YouTube thumbnails (1 hero + 2×2). All open YouTube in new tab. |
-| 02 | Photography | 6 images: hero + (wide + portrait) + 3 small wides |
-| 03 | Marketing | VFF internship block + "On Campus & Freelance" list block |
-| 04 | The Web | LMA Class of 2026 archive — IA/Editorial/Pages pills, real screenshot |
-| 05 | School Projects | grouped LMA (9 items) and IVC (3 items), each with italic one-sentence description |
-| 06 | Contact | two emails, social links, "Currently" line |
+| 01 | Mills Institute | kept compact on purpose: 6 event photos in a shorter sideways strip (`.strip-compact`, `#mills-strip`) + "Event Graphics" as one row of six small 4:5 posts (`.posts`, 3 per row on mobile), short captions |
+| 02 | Video | 5 clickable YouTube thumbnails (1 hero + 2×2). All open YouTube in new tab. |
+| 03 | Photography | 13 photos in a sideways-scrolling strip (scroll-snap, fixed height, ← → buttons via a small script at the end of `<body>`) |
+| 04 | Marketing | VFF internship block + "On Campus & Freelance" list block |
+| 05 | The Web | LMA Class of 2026 archive — IA/Editorial/Pages pills, real screenshot |
+| 06 | School Projects | grouped Northeastern Fall 2026 (3), LMA (7) and IVC (2), each with italic one-sentence description |
+| 07 | Contact | two emails, social links, "Currently" line |
 | Colophon | Credits · Set in · Next Issue (TBD — from Boston) | back-matter, slightly darker beige background |
 
 ## Open follow-ups

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Milo Madolora — Portfolio</title>
 <meta name="description" content="The personal portfolio of Milo Madolora — video, photography, marketing, and web." />
+<link rel="canonical" href="https://milomadatu.github.io/" />
+<meta name="theme-color" content="#f6f2ea" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Milo Madolora — Portfolio" />
+<meta property="og:description" content="The personal portfolio of Milo Madolora — video, photography, marketing, and web." />
+<meta property="og:url" content="https://milomadatu.github.io/" />
+<meta property="og:image" content="https://milomadatu.github.io/photos/IMG_0412.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Milo Madolora — Portfolio" />
+<meta name="twitter:description" content="The personal portfolio of Milo Madolora — video, photography, marketing, and web." />
+<meta name="twitter:image" content="https://milomadatu.github.io/photos/IMG_0412.jpg" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +47,30 @@
   a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
   a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 10px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .skip-link:focus {
+    left: 16px;
+    top: 16px;
+  }
+
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
   /* ---------- Masthead ---------- */
   header.masthead {
-    border-bottom: 1px solid var(--rule);
     padding-top: 28px;
-    padding-bottom: 14px;
   }
   .masthead-top {
     display: flex;
@@ -73,6 +101,10 @@
 
   /* ---------- Nav ---------- */
   nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
     border-top: 1px solid var(--rule);
     border-bottom: 3px double var(--rule);
     padding: 10px 0;
@@ -97,6 +129,7 @@
   section {
     padding: 80px 0;
     border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 64px;
   }
   .section-head {
     display: grid;
@@ -247,6 +280,9 @@
   a.vid:hover .play { background: var(--accent); }
   .tile { transition: transform 0.25s ease; }
   a.vid:hover .tile { transform: scale(1.005); }
+  .tile-post { aspect-ratio: 4 / 5; }
+  .tile.tile-post img { object-fit: contain; }
+  .group-heading.subsection { margin-top: 56px; margin-bottom: 24px; }
   .span-4 { grid-column: span 4; }
   .span-6 { grid-column: span 6; }
   .span-8 { grid-column: span 8; }
@@ -374,44 +410,6 @@
     margin: 0 auto;
   }
 
-  /* ---------- Colophon (issue back-matter) ---------- */
-  #colophon {
-    background: #ebe4d3;
-    border-bottom: none;
-    padding: 56px 0 64px;
-  }
-  #colophon .col-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0 0 28px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--rule);
-  }
-  #colophon .col-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 36px;
-  }
-  #colophon .col-grid h5 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-style: italic;
-    font-size: 20px;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
-  }
-  #colophon .col-grid p {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-  #colophon .col-grid a { color: var(--ink); }
-
   /* ---------- Contact / colophon ---------- */
   .colophon {
     display: grid;
@@ -472,13 +470,71 @@
     margin-top: 14px;
   }
 
-  .todo {
-    background: #fff3b0;
-    color: #5a4a00;
-    padding: 1px 6px;
-    border-radius: 2px;
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-    font-size: 0.85em;
+  /* ---------- Horizontal photo strip ---------- */
+  .strip {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) transparent;
+    overscroll-behavior-x: contain;
+  }
+  .strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .strip-item {
+    flex: 0 0 auto;
+    width: min-content;
+    scroll-snap-align: start;
+  }
+  .strip-item img {
+    display: block;
+    height: clamp(300px, 56vh, 560px);
+    width: auto;
+    max-width: 86vw;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    background: #e8e1d3;
+  }
+  .strip-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .strip-btn {
+    font: inherit;
+    font-size: 18px;
+    letter-spacing: 0;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--ink);
+    width: 44px;
+    height: 44px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+  .strip-btn:hover { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+  .strip-btn:disabled { opacity: 0.3; cursor: default; background: none; color: var(--ink); border-color: var(--ink); }
+
+  .strip-compact .strip-item img { height: clamp(240px, 38vh, 380px); }
+  .posts { gap: 14px; }
+  .posts figure { grid-column: span 2; }
+  .posts figcaption { font-size: 11px; line-height: 1.35; }
+  #mills.compact .two-col { margin-bottom: 28px !important; }
+  #mills.compact .group-heading.subsection { margin-top: 36px; margin-bottom: 16px; }
+
+  /* ---------- Motion preferences ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, a.vid:hover .tile { transition: none; }
   }
 
   /* ---------- Responsive ---------- */
@@ -494,37 +550,42 @@
     .masthead-top { flex-direction: column; gap: 4px; align-items: flex-start; }
     .project-list a { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; }
     .proj-title { font-size: 18px; }
-    #colophon .col-grid { grid-template-columns: 1fr; gap: 24px; }
     .transition { padding: 40px 20px; }
+    .strip-item img { height: 360px; }
+    .strip-compact .strip-item img { height: 260px; }
+    .posts figure { grid-column: span 4; }
   }
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#about">Skip to content</a>
 
 <div class="wrap">
 
   <!-- ===================== MASTHEAD ===================== -->
   <header class="masthead">
     <div class="masthead-top">
-      <span>The Portfolio &middot; 2026 &middot; Issue I</span>
-      <span>Irvine, CA &rarr; Boston, MA</span>
-      <span>Class of 2026</span>
+      <span>The Portfolio &middot; 2026 &middot; Issue II</span>
+      <span>Irvine, CA &rarr; Oakland, CA &rarr; Boston, MA</span>
+      <span>Northeastern University</span>
     </div>
     <h1 class="masthead-title">Milo Madolora</h1>
-    <p class="masthead-sub">Class of 2026 at LMA, headed to Northeastern. I document my people through video, photography, and design &mdash; and build the systems that let those stories live online.</p>
-
-    <nav class="toc" aria-label="Sections">
-      <ul>
-        <li><a href="#about">00 &middot; About</a></li>
-        <li><a href="#video">01 &middot; Video</a></li>
-        <li><a href="#photo">02 &middot; Photography</a></li>
-        <li><a href="#marketing">03 &middot; Marketing</a></li>
-        <li><a href="#web">04 &middot; The Web</a></li>
-        <li><a href="#school">05 &middot; School Work</a></li>
-        <li><a href="#contact">06 &middot; Contact</a></li>
-      </ul>
-    </nav>
+    <p class="masthead-sub">Business student at Northeastern&rsquo;s Oakland campus. I document my people through video, photography, and design &mdash; and build the systems that let those stories live online.</p>
   </header>
+
+  <nav class="toc" aria-label="Sections">
+    <ul>
+      <li><a href="#about">00 &middot; About</a></li>
+      <li><a href="#mills">01 &middot; Mills Institute</a></li>
+      <li><a href="#video">02 &middot; Video</a></li>
+      <li><a href="#photo">03 &middot; Photography</a></li>
+      <li><a href="#marketing">04 &middot; Marketing</a></li>
+      <li><a href="#web">05 &middot; The Web</a></li>
+      <li><a href="#school">06 &middot; School Work</a></li>
+      <li><a href="#contact">07 &middot; Contact</a></li>
+    </ul>
+  </nav>
 
   <main>
 
@@ -540,11 +601,11 @@
 
     <div class="two-col">
       <p class="lede">
-        Milo Madolora grew up in Irvine, California, in a Vietnamese-Filipino American family. He is a senior at LMA, Class of 2026, headed to Northeastern University in the fall to study Business Administration &mdash; and he spends most of his time behind a camera, in front of a timeline, or somewhere in the middle of a marketing brief.
+        Milo Madolora grew up in Irvine, California, in a Vietnamese-Filipino American family. A graduate of LMA&rsquo;s Class of 2026, he now studies Business Administration at Northeastern University&rsquo;s Oakland campus, ahead of a move to Boston &mdash; and he spends most of his time behind a camera, in front of a timeline, or somewhere in the middle of a marketing brief.
       </p>
       <div class="columns">
         <p>I was always surrounded by culture growing up. From that inspiration, I wanted to document and share what makes my people special &mdash; to capture these moments before they pass.</p>
-        <p>As I gear up for college and the workforce, I'm honing the toolkit: photography, videography, and design. I'm drawn to projects that turn a classroom, a backyard, or a senior class into something worth keeping.</p>
+        <p>Now in college, I'm honing the toolkit: photography, videography, and design. I'm drawn to projects that turn a classroom, a backyard, or a senior class into something worth keeping.</p>
         <p>Looking for a summer job, connecting with people interested in innovation, and building something amazing.</p>
       </div>
     </div>
@@ -555,10 +616,107 @@
     </div>
   </section>
 
+  <!-- ===================== MILLS INSTITUTE ===================== -->
+  <section id="mills" class="compact">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-kicker">On Assignment &middot; Fall 2026</div>
+        <h2 class="section-title">Mills Institute</h2>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom: 36px;">
+      <p class="lede">
+        Since arriving in Oakland, Milo has photographed and designed for the Mills Institute at Northeastern &mdash; lectures, mentor nights, scholar meet-and-greets, and a book launch across the bay.
+      </p>
+      <div class="columns">
+        <p>I cover each event on a Lumix and a Canon, then cull, edit, and deliver the selects &mdash; every frame numbered and filed so the team can find the shot they need.</p>
+        <p>On the design side, I turn those photos into the posts that announce and recap each event, along with a running series of features on Mills students and faculty.</p>
+      </div>
+    </div>
+
+    <div class="strip-wrap">
+      <div class="strip strip-compact" id="mills-strip" tabindex="0" role="region" aria-label="Mills Institute event photos — scroll sideways to see more">
+        <figure class="strip-item">
+          <img src="photos/mills/truong-launch-city-lights.jpg" width="2000" height="1500" alt="Author reading to a crowd between bookshelves at City Lights Bookstore" loading="lazy" />
+          <figcaption><strong>How to Exi(s)t launch party</strong> &mdash; Professor Truong Tran&rsquo;s poetry memoir, City Lights Bookstore, San Francisco, October 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/mills/chan-norris-pilfold.jpg" width="2000" height="1500" alt="Speaker on stage in front of a green slide about conservation careers" loading="lazy" />
+          <figcaption><strong>Chan-Norris Scholars Lecture Series</strong> &mdash; Dr. Nick Pilfold on polar bears and a warming world, October 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/mills/hellman-mentor-panel.jpg" width="1333" height="2000" alt="Student panelist speaking into a microphone" loading="lazy" />
+          <figcaption><strong>Hellman Mentor Meet &amp; Greet</strong> &mdash; November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/mills/powr-talk.jpg" width="2000" height="1333" alt="Speaker at a microphone against a black background" loading="lazy" />
+          <figcaption><strong>POWR Talk</strong> &mdash; November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/mills/hellman-retreat.jpg" width="2000" height="1500" alt="Two students at a workshop table" loading="lazy" />
+          <figcaption><strong>Hellman Retreat</strong> &mdash; October 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/mills/russell-scholars.jpg" width="2000" height="1333" alt="Student speaking into a microphone at a dinner table" loading="lazy" />
+          <figcaption><strong>Russell Scholars Meet &amp; Greet</strong> &mdash; November 2026.</figcaption>
+        </figure>
+      </div>
+      <div class="strip-controls">
+        <span class="strip-hint">Scroll or swipe &rarr;</span>
+        <span>
+          <button type="button" class="strip-btn" data-dir="-1" aria-controls="mills-strip" aria-label="Previous photos">&larr;</button>
+          <button type="button" class="strip-btn" data-dir="1" aria-controls="mills-strip" aria-label="Next photos">&rarr;</button>
+        </span>
+      </div>
+    </div>
+
+    <h3 class="group-heading subsection">Event Graphics</h3>
+    <div class="tiles posts">
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/chan-norris-lecture.jpg" alt="Black event flyer for the Chan-Norris Scholars lecture" loading="lazy" />
+        </div>
+        <figcaption><strong>Chan-Norris Lecture</strong> &mdash; announcement</figcaption>
+      </figure>
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/how-to-exist-launch.jpg" alt="Orange flyer for the How to Exi(s)t book launch party" loading="lazy" />
+        </div>
+        <figcaption><strong>How to Exi(s)t</strong> &mdash; launch party</figcaption>
+      </figure>
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/russell-scholars.jpg" alt="Orange recap post with a group photo of Russell Scholars" loading="lazy" />
+        </div>
+        <figcaption><strong>Russell Scholars</strong> &mdash; recap</figcaption>
+      </figure>
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/hellman-mentor.jpg" alt="Recap post titled Hellman Mentor Meet and Greet" loading="lazy" />
+        </div>
+        <figcaption><strong>Hellman Mentors</strong> &mdash; recap</figcaption>
+      </figure>
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/ngn-andrew-lin.jpg" alt="Feature post spotlighting a student in Northeastern Global News" loading="lazy" />
+        </div>
+        <figcaption><strong>In the News</strong> &mdash; series; photos by NGN</figcaption>
+      </figure>
+      <figure>
+        <div class="tile tile-post">
+          <img src="graphics/the-last-day.jpg" alt="Post featuring the cover of the short-story collection The Last Day" loading="lazy" />
+        </div>
+        <figcaption><strong>The Last Day</strong> &mdash; Kim Magowan&rsquo;s stories</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ===================== VIDEO ===================== -->
   <section id="video">
     <div class="section-head">
-      <div class="section-num">01</div>
+      <div class="section-num">02</div>
       <div>
         <div class="section-kicker">Reel &amp; Edits</div>
         <h2 class="section-title">Video</h2>
@@ -639,7 +797,7 @@
   <!-- ===================== PHOTOGRAPHY ===================== -->
   <section id="photo">
     <div class="section-head">
-      <div class="section-num">02</div>
+      <div class="section-num">03</div>
       <div>
         <div class="section-kicker">Stills</div>
         <h2 class="section-title">Photography</h2>
@@ -656,52 +814,75 @@
       </div>
     </div>
 
-    <div class="tiles">
-      <figure class="span-12">
-        <div class="tile tile-wide">
-          <img src="photos/IMG_0412.jpg" alt="Beach at sunset, pink and orange sky" loading="lazy" />
-        </div>
-        <figcaption><strong>Crescent Bay</strong> &mdash; 2026.</figcaption>
-      </figure>
-
-      <figure class="span-8">
-        <div class="tile tile-wide">
-          <img src="photos/IMG_0059.jpg" alt="Two friends in front of a sunset" loading="lazy" />
-        </div>
-        <figcaption><strong>Golden hour</strong> &mdash; after a tradeshow DJ set.</figcaption>
-      </figure>
-      <figure class="span-4">
-        <div class="tile tile-tall">
-          <img src="photos/IMG_0136.jpg" alt="Karaoke night, neon lighting" loading="lazy" />
-        </div>
-        <figcaption><strong>Karaoke night</strong></figcaption>
-      </figure>
-
-      <figure class="span-4">
-        <div class="tile tile-wide">
-          <img src="photos/DSC_0278.jpg" alt="Backyard gathering at dusk" loading="lazy" />
-        </div>
-        <figcaption><strong>Backyard, blue hour</strong></figcaption>
-      </figure>
-      <figure class="span-4">
-        <div class="tile tile-wide">
-          <img src="photos/IMG_0100.jpg" alt="At the stadium" loading="lazy" />
-        </div>
-        <figcaption><strong>At the stadium</strong> &mdash; NFC Championship Watch Party, 2026.</figcaption>
-      </figure>
-      <figure class="span-4">
-        <div class="tile tile-wide">
-          <img src="photos/IMG_0284.jpg" alt="Senior Day, LMA Track and Field" loading="lazy" />
-        </div>
-        <figcaption><strong>Senior Day</strong> &mdash; LMA Track &amp; Field, Class of 2026.</figcaption>
-      </figure>
+    <div class="strip-wrap">
+      <div class="strip" id="photo-strip" tabindex="0" role="region" aria-label="Photographs — scroll sideways to see more">
+        <figure class="strip-item">
+          <img src="photos/IMG_0100.jpg" width="2048" height="1364" alt="At the stadium" />
+          <figcaption><strong>At the stadium</strong> &mdash; NFC Championship Watch Party, 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_0412.jpg" width="2048" height="1364" alt="Beach at sunset, pink and orange sky" />
+          <figcaption><strong>Crescent Bay</strong> &mdash; 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1710.jpg" width="1600" height="1200" alt="Packed football stadium under the lights at dusk" />
+          <figcaption><strong>Under the lights</strong> &mdash; Big Game, Berkeley, November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_0059.jpg" width="2048" height="1364" alt="Two friends in front of a sunset" loading="lazy" />
+          <figcaption><strong>Golden hour</strong> &mdash; after a tradeshow DJ set.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1839.jpg" width="1600" height="1200" alt="Piers and the bay under a pale evening sky" loading="lazy" />
+          <figcaption><strong>The bay</strong> &mdash; San Francisco, November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1751.jpg" width="1600" height="1200" alt="Two friends in the stands above a lit football field at night" loading="lazy" />
+          <figcaption><strong>Above the field</strong> &mdash; Big Game, November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_0136.jpg" width="1364" height="2048" alt="Karaoke night, neon lighting" loading="lazy" />
+          <figcaption><strong>Karaoke night</strong></figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1764.jpg" width="1600" height="1200" alt="Three friends talking as they walk down a mural-lined corridor" loading="lazy" />
+          <figcaption><strong>Walk and talk</strong> &mdash; San Francisco, November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/DSC_0278.jpg" width="2048" height="1365" alt="Backyard gathering at dusk" loading="lazy" />
+          <figcaption><strong>Backyard, blue hour</strong></figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1500.jpg" width="1600" height="1200" alt="Three friends with arms around each other" loading="lazy" />
+          <figcaption><strong>GTA 6 night</strong> &mdash; November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1408.jpg" width="1600" height="1200" alt="Two friends grinning at the camera" loading="lazy" />
+          <figcaption><strong>Halloweekend</strong> &mdash; 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_1632.jpg" width="1600" height="1200" alt="Three friends on a dorm bed" loading="lazy" />
+          <figcaption><strong>Dorm night</strong> &mdash; November 2026.</figcaption>
+        </figure>
+        <figure class="strip-item">
+          <img src="photos/IMG_0284.jpg" width="2048" height="1364" alt="Senior Day, LMA Track and Field" loading="lazy" />
+          <figcaption><strong>Senior Day</strong> &mdash; LMA Track &amp; Field, Class of 2026.</figcaption>
+        </figure>
+      </div>
+      <div class="strip-controls">
+        <span class="strip-hint">Scroll or swipe &rarr;</span>
+        <span>
+          <button type="button" class="strip-btn" data-dir="-1" aria-controls="photo-strip" aria-label="Previous photos">&larr;</button>
+          <button type="button" class="strip-btn" data-dir="1" aria-controls="photo-strip" aria-label="Next photos">&rarr;</button>
+        </span>
+      </div>
     </div>
   </section>
 
   <!-- ===================== MARKETING ===================== -->
   <section id="marketing">
     <div class="section-head">
-      <div class="section-num">03</div>
+      <div class="section-num">04</div>
       <div>
         <div class="section-kicker">Field Notes</div>
         <h2 class="section-title">Marketing</h2>
@@ -732,7 +913,7 @@
       </div>
       <div>
         <ul style="padding-left: 18px; margin: 0;">
-          <li>Designed and scheduled <span class="todo">15+</span> promotional graphics and post series across the festival's Instagram and announcement channels in Canva and Adobe Creative Suite.</li>
+          <li>Designed and scheduled 15+ promotional graphics and post series across the festival's Instagram and announcement channels in Canva and Adobe Creative Suite.</li>
           <li>Built and managed content calendars across multiple campaigns, coordinating asset handoffs with the marketing lead, creative team, and event coordinators.</li>
           <li>Edited short-form promotional videos and motion graphics for screening announcements and festival-week countdowns.</li>
           <li>Tracked Instagram analytics across campaigns to flag what was driving engagement and where to push next &mdash; feedback used to tighten subsequent post series.</li>
@@ -760,7 +941,7 @@
   <!-- ===================== WEB / CLASS OF 2026 ===================== -->
   <section id="web">
     <div class="section-head">
-      <div class="section-num">04</div>
+      <div class="section-num">05</div>
       <div>
         <div class="section-kicker">On the Web</div>
         <h2 class="section-title">Built &amp; Shipped</h2>
@@ -796,7 +977,7 @@
   <!-- ===================== SCHOOL PROJECTS ===================== -->
   <section id="school">
     <div class="section-head">
-      <div class="section-num">05</div>
+      <div class="section-num">06</div>
       <div>
         <div class="section-kicker">From the Coursework</div>
         <h2 class="section-title">School Projects</h2>
@@ -804,19 +985,39 @@
     </div>
 
     <p class="lede school-lede">
-      Selected coursework &mdash; papers, case studies, slide decks, and spreadsheets from LMA classrooms and dual enrollment at Irvine Valley College.
+      Selected coursework &mdash; papers, case studies, slide decks, and spreadsheets from a first semester at Northeastern, LMA classrooms, and dual enrollment at Irvine Valley College.
     </p>
+
+    <div class="project-group">
+      <h3 class="group-heading">Northeastern &middot; Fall 2026</h3>
+      <ul class="project-list">
+        <li><a href="projects/neu/The%20LeBron%20Effect.pdf" target="_blank" rel="noopener">
+          <span class="proj-text">
+            <span class="proj-title">The LeBron Effect</span>
+            <span class="proj-desc">Testing the claim that LeBron James&rsquo;s move to Philadelphia will bring the city $250&ndash;430 million &mdash; and what earlier data from Cleveland, Miami, and Los Angeles actually shows.</span>
+          </span>
+          <span class="proj-link">View Slides &nearr;</span>
+        </a></li>
+        <li><a href="projects/neu/An%20Indian%27s%20Looking-Glass%20for%20the%20White%20Man%20-%20Apess%20Analysis.pdf" target="_blank" rel="noopener">
+          <span class="proj-text">
+            <span class="proj-title">An Indian&rsquo;s Looking-Glass for the White Man</span>
+            <span class="proj-desc">A reading of William Apess&rsquo;s essay on the hypocrisy of Christian America &mdash; and how its argument echoes colonization in the Philippines.</span>
+          </span>
+          <span class="proj-link">View Slides &nearr;</span>
+        </a></li>
+        <li><a href="projects/neu/Beyond%20Meat%20SWOT%20Analysis.pdf" target="_blank" rel="noopener">
+          <span class="proj-text">
+            <span class="proj-title">Beyond Meat SWOT Analysis</span>
+            <span class="proj-desc">Strengths, weaknesses, opportunities, and threats for the plant-based meat brand &mdash; from its clean-ingredient positioning to its restaurant partnerships.</span>
+          </span>
+          <span class="proj-link">View PDF &nearr;</span>
+        </a></li>
+      </ul>
+    </div>
 
     <div class="project-group">
       <h3 class="group-heading">LMA</h3>
       <ul class="project-list">
-        <li><a href="projects/lma/CycleBright%201.0%20Slides.pdf" target="_blank" rel="noopener">
-          <span class="proj-text">
-            <span class="proj-title">CycleBright 1.0 Slides</span>
-            <span class="proj-desc">Pitch deck for a combined light and dashcam built for ebikes &mdash; product design, target rider, and brand positioning for a connected-safety device.</span>
-          </span>
-          <span class="proj-link">View PDF &nearr;</span>
-        </a></li>
         <li><a href="projects/lma/FTX%20Bankruptcy%20Case%20Study.pdf" target="_blank" rel="noopener">
           <span class="proj-text">
             <span class="proj-title">FTX Bankruptcy Case Study</span>
@@ -842,13 +1043,6 @@
           <span class="proj-text">
             <span class="proj-title">Trade Show Shopping</span>
             <span class="proj-desc">Fieldwork from inside a trade show &mdash; what gets sold, how brands stage themselves to buyers, and what an outsider learns about wholesale culture.</span>
-          </span>
-          <span class="proj-link">View PDF &nearr;</span>
-        </a></li>
-        <li><a href="projects/lma/The%20Life%20Of%20Kanye.pdf" target="_blank" rel="noopener">
-          <span class="proj-text">
-            <span class="proj-title">The Life Of Kanye</span>
-            <span class="proj-desc">A biographical study tracing the artist behind one of the defining catalogs of his generation.</span>
           </span>
           <span class="proj-link">View PDF &nearr;</span>
         </a></li>
@@ -886,13 +1080,6 @@
           </span>
           <span class="proj-link">View PDF &nearr;</span>
         </a></li>
-        <li><a href="projects/ivc/Sonic%20Freedom_%20Kanye%20West%27s%20_Ghost%20Town_.pdf" target="_blank" rel="noopener">
-          <span class="proj-text">
-            <span class="proj-title">Sonic Freedom: Kanye West's &ldquo;Ghost Town&rdquo;</span>
-            <span class="proj-desc">A close listen to one Kanye track &mdash; what the song does musically, and what it lets the listener feel that few others do.</span>
-          </span>
-          <span class="proj-link">View PDF &nearr;</span>
-        </a></li>
         <li><a href="projects/ivc/Wandering%20Through%20the%20Demands%20of%20Life.pdf" target="_blank" rel="noopener">
           <span class="proj-text">
             <span class="proj-title">Wandering Through the Demands of Life</span>
@@ -907,7 +1094,7 @@
   <!-- ===================== CONTACT ===================== -->
   <section id="contact">
     <div class="section-head">
-      <div class="section-num">06</div>
+      <div class="section-num">07</div>
       <div>
         <div class="section-kicker">Get in Touch</div>
         <h2 class="section-title">Contact</h2>
@@ -933,26 +1120,7 @@
       </div>
       <div>
         <h3>Currently</h3>
-        <p>Gearing up for college and looking for job opportunities and situations to learn from.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== COLOPHON ===================== -->
-  <section id="colophon">
-    <h4 class="col-title">Colophon &middot; About this Issue</h4>
-    <div class="col-grid">
-      <div>
-        <h5>Credits</h5>
-        <p>Written and directed by Milo Madolora. Development assistance from Claude (Anthropic). The Class of 2026 archive was AI-assisted in code; all 101 biographies and headshots were collected by Milo.</p>
-      </div>
-      <div>
-        <h5>Set in</h5>
-        <p>Playfair Display &amp; Inter. Built as a single HTML file. Hosted on GitHub Pages.</p>
-      </div>
-      <div>
-        <h5>Next Issue</h5>
-        <p>TBD &mdash; from Boston.</p>
+        <p>First year at Northeastern&rsquo;s Oakland campus, shooting and designing for the Mills Institute, and looking for summer opportunities.</p>
       </div>
     </div>
   </section>
@@ -961,10 +1129,35 @@
 
   <footer class="foot">
     <span>&copy; 2026 Milo Madolora</span>
-    <span>The Portfolio &middot; 2026 &middot; Issue I</span>
+    <span>The Portfolio &middot; 2026 &middot; Issue II</span>
   </footer>
 
 </div>
+
+<script>
+  // Sideways photo strips: arrow buttons scroll by most of a screen; disabled at the ends.
+  (function () {
+    var smooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto';
+    document.querySelectorAll('.strip-wrap').forEach(function (wrap) {
+      var strip = wrap.querySelector('.strip');
+      var btns = wrap.querySelectorAll('.strip-btn');
+      function update() {
+        var max = strip.scrollWidth - strip.clientWidth - 2;
+        btns[0].disabled = strip.scrollLeft <= 2;
+        btns[1].disabled = strip.scrollLeft >= max;
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          strip.scrollBy({ left: Number(b.dataset.dir) * strip.clientWidth * 0.8, behavior: smooth });
+        });
+      });
+      strip.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      update();
+    });
+  })();
+</script>
 
 </body>
 </html>
