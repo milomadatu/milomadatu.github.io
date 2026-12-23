@@ -44,7 +44,7 @@ Tile grid (used in the Video section and Mills graphics row):
 ## Content conventions
 
 - **Voice**: third-person lede ("Milo Madolora grew up..."), first-person columns ("I was always surrounded by culture..."). The lede always uses third person; the column paragraphs always use first person. Keep this split.
-- **Placeholders**: `<span class="todo">[...]</span>` (yellow highlight in browser, monospace). One remains in the file — see "Open follow-ups" below.
+- **Placeholders**: none remain; the `.todo` style was removed. If one is ever needed, ask Milo for the real figure instead.
 - **External links**: `target="_blank" rel="noopener"`. Display label first, URL implicit.
 - **Captions**: `<strong>Title</strong> &mdash; descriptive line.` Don't put a period inside the `<strong>`.
 - **Pull-quote attribution**: lives inside `.by` span which uppercase-transforms via CSS.
@@ -126,10 +126,11 @@ Northeastern Fall 2026 coursework (`projects/neu/`): The LeBron Effect (ENGW 111
 | 07 | Contact | two emails, social links, "Currently" line |
 | Colophon | Credits · Set in · Next Issue (TBD — from Boston) | back-matter, slightly darker beige background |
 
-## Open follow-ups
+## Settled decisions (Dec 2026)
 
-- **`[number, e.g. 20+]` placeholder** in the VFF marketing bullet — Milo asked to keep this slot open to fill in a real figure later.
-- **Coursework section sort** is currently the order files were dropped in. Milo asked to be reminded that he wants it re-sorted "optimally" — possibilities: alphabetical, chronological (by term), by topic, or curated strongest-first. Ask which axis before re-sorting.
+- VFF bullet says **10+** promotional graphics (Milo's figure). No open placeholders remain.
+- CycleBright, The Life of Kanye and Sonic Freedom were removed from School Projects on purpose (PDFs still in `projects/`).
+- School Projects are sorted **strongest first** within each group (Northeastern → LMA → IVC). New items go where they rank, not at the end.
 
 ## Deployment
 
